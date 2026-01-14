@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0B1020" />
+  <title>Indica Aê! — Em construção</title>
+
+  <meta name="description" content="Indica Aê! está em construção. Em breve, a forma mais simples de encontrar prestadores confiáveis em Bauru. Entre na lista de espera (cliente ou prestador)." />
+  <meta name="robots" content="index,follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Indica Aê! — Em construção" />
+  <meta property="og:description" content="Em breve, encontre prestadores confiáveis em Bauru. Entre na lista de espera (cliente ou prestador)." />
+  <meta property="og:type" content="website" />
+
+  <!-- Minimal structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Indica Aê!",
+    "url": "https://indicaae.com.br",
+    "description": "Plataforma de indicação de profissionais em Bauru-SP."
+  }
+  </script>
+
+  <style>
+    :root{
+      --bg: #0B1020;
+      --panel: rgba(255,255,255,0.08);
+      --panel2: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.14);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.72);
+      --muted2: rgba(255,255,255,0.56);
+
+      /* Brand palette */
+      --amber: #FFB000;    /* check/CTA */
+      --sky:   #7DD3FC;    /* accent */
+      --vio:   #A78BFA;    /* subtle highlight */
+
+      --shadow: 0 26px 80px rgba(0,0,0,0.52);
+      --radius: 20px;
+      --radius2: 28px;
+
+      --focus: 0 0 0 4px rgba(125,211,252,0.22), 0 0 0 1px rgba(125,211,252,0.40) inset;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background:
+        radial-gradient(1100px 520px at 18% 10%, rgba(125,211,252,0.22), transparent 60%),
+        radial-gradient(980px 560px at 84% 22%, rgba(255,176,0,0.18), transparent 58%),
+        radial-gradient(1000px 800px at 46% 100%, rgba(167,139,250,0.14), transparent 62%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+
+    a{ color: inherit; }
+    .container{
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 18px 46px;
+    }
+
+    /* Top bar */
+    header{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 4px 18px;
+    }
+
+    .brand{
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      min-width: 240px;
+    }
+
+    .brand-title{
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-title strong{
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+    .brand-title span{
+      font-size: 12px;
+      color: var(--muted2);
+    }
+
+    .status-pill{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      border-radius: 999px;
+      padding: 9px 12px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .pulse{
+      width: 9px;
+      height: 9px;
+      border-radius: 99px;
+      background: var(--amber);
+      box-shadow: 0 0 0 4px rgba(255,176,0,0.20);
+    }
+
+    /* Layout */
+    .hero{
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 940px){
+      .hero{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    h1{
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.06;
+      letter-spacing: -0.7px;
+    }
+
+    .lead{
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+
+    .mini-row{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+
+    .chip{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .chip b{
+      color: rgba(255,255,255,0.85);
+      font-weight: 700;
+    }
+    .dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      background: var(--sky);
+      box-shadow: 0 0 0 4px rgba(125,211,252,0.18);
+    }
+
+    /* CTA */
+    .cta-block{
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.10);
+    }
+
+    .cta-title{
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.86);
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cta-title .tag{
+      font-size: 12px;
+      color: rgba(0,0,0,0.75);
+      background: linear-gradient(135deg, rgba(255,176,0,0.95), rgba(255,176,0,0.70));
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .btn-row{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn{
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+      user-select: none;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:focus{ outline: none; box-shadow: var(--focus); }
+
+    .btn.primary{
+      border-color: rgba(255,176,0,0.56);
+      background: linear-gradient(135deg, rgba(255,176,0,0.95), rgba(255,176,0,0.72));
+      color: rgba(0,0,0,0.82);
+    }
+    .btn.secondary{
+      border-color: rgba(125,211,252,0.35);
+      background: linear-gradient(135deg, rgba(125,211,252,0.20), rgba(255,255,255,0.06));
+    }
+    .btn.ghost{
+      background: rgba(255,255,255,0.04);
+    }
+
+    .hint{
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted2);
+      line-height: 1.5;
+    }
+
+    /* Side card */
+    .side h2{
+      margin: 0 0 12px;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+    .list{
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .item{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .icon{
+      width: 36px;
+      height: 36px;
+      border-radius: 14px;
+      background: rgba(125,211,252,0.16);
+      border: 1px solid rgba(125,211,252,0.26);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+    .item strong{
+      display:block;
+      margin-bottom: 2px;
+      font-size: 13px;
+      letter-spacing: 0.1px;
+    }
+    .item span{
+      display:block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    .grid2{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (max-width: 940px){
+      .grid2{ grid-template-columns: 1fr; }
+    }
+
+    .subcard{
+      border: 1px solid var(--border);
+      background: var(--panel2);
+      border-radius: var(--radius2);
+      padding: 18px;
+    }
+
+    .subcard h3{
+      margin: 0 0 10px;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+      color: rgba(255,255,255,0.86);
+    }
+    .subcard p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .kpi{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .kpi .pill{
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .kpi .pill b{
+      color: rgba(255,255,255,0.88);
+    }
+
+    footer{
+      margin-top: 18px;
+      padding: 16px 6px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      color: var(--muted2);
+      font-size: 12px;
+    }
+    footer a{
+      color: var(--muted);
+      text-decoration: none;
+    }
+    footer a:hover{ text-decoration: underline; }
+
+    /* Logo SVG sizing */
+    .logo{
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.35));
+    }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      .btn{ transition: none; }
+      .btn:hover{ transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#" aria-label="Indica Aê!">
+        <!-- Brand mark: speech-badge verified, tail bottom-center, amber check + sky accent -->
+        <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Indica Aê! verificado">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7DD3FC" stop-opacity="0.95"/>
+              <stop offset="1" stop-color="#FFB000" stop-opacity="0.92"/>
+            </linearGradient>
+          </defs>
+
+          <!-- bubble -->
+          <path d="M14 14c-4 0-7 3-7 7v18c0 4 3 7 7 7h13l5 6c1 1 3 0 3-1v-5h15c4 0 7-3 7-7V21c0-4-3-7-7-7H14z"
+                fill="url(#g1)" opacity="0.95"/>
+
+          <!-- tail hint shadow (bottom center) -->
+          <path d="M29 44h6l3 4c1 2-1 3-2 2l-4-3-4 3c-1 1-3 0-2-2l3-4z"
+                fill="rgba(0,0,0,0.25)"/>
+
+          <!-- inner plate -->
+          <rect x="14" y="18" width="36" height="22" rx="10"
+                fill="rgba(11,16,32,0.55)" stroke="rgba(255,255,255,0.20)"/>
+
+          <!-- check mark (amber) -->
+          <path d="M28 30l4 4 8-10" fill="none" stroke="#FFB000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- small badge ring -->
+          <circle cx="52" cy="18" r="7" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.20)"/>
+          <circle cx="52" cy="18" r="3" fill="#FFB000" opacity="0.9"/>
+        </svg>
+
+        <div class="brand-title">
+          <strong>Indica Aê!</strong>
+          <span>Bauru-SP (MVP inicial)</span>
+        </div>
+      </a>
+
+      <div class="status-pill" aria-label="Status do site">
+        <span class="pulse" aria-hidden="true"></span>
+        Em construção
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h1>O lugar ideal para encontrar<br/>o seu prestador.</h1>
+
+        <p class="lead">
+          O <strong>Indica Aê!</strong> está nascendo para organizar as melhores indicações da cidade —
+          com praticidade, transparência e um toque de “verificado” onde importa.
+          Quer ser avisado no lançamento ou já quer cadastrar seu serviço?
+        </p>
+
+        <div class="mini-row">
+          <div class="chip"><span class="dot"></span> Indicações reais <b>da cidade</b></div>
+          <div class="chip"><span class="dot"></span> Cadastro rápido <b>via WhatsApp</b></div>
+          <div class="chip"><span class="dot"></span> Sinais de confiança <b>Verificado</b></div>
+        </div>
+
+        <!-- CTA block -->
+        <div class="cta-block" role="region" aria-label="Entrar na lista de espera">
+          <div class="cta-title">
+            Entre na lista de espera
+            <span class="tag">rápido</span>
+          </div>
+
+          <div class="btn-row">
+            <!-- Google Forms - Cliente (pré-preenchido) -->
+            <a class="btn primary" id="btnCliente" href="#" target="_blank" rel="noopener">
+              Sou cliente (quero indicação)
+            </a>
+
+            <!-- Google Forms - Prestador (pré-preenchido) -->
+            <a class="btn secondary" id="btnPrestador" href="#" target="_blank" rel="noopener">
+              Sou prestador (quero cadastrar)
+            </a>
+
+            <!-- WhatsApp direct -->
+            <a class="btn ghost" id="btnWhats" href="https://wa.me/5514996592464?text=Oi!%20Vim%20pelo%20Indica%20A%C3%AA.%20Quero%20entrar%20na%20lista%20de%20espera." target="_blank" rel="noopener">
+              Falar no WhatsApp agora
+            </a>
+          </div>
+
+          <div class="hint">
+            Leva menos de 30 segundos. Vamos usar seus dados apenas para contato e atualizações do Indica Aê!.
+            Você pode pedir remoção a qualquer momento.
+          </div>
+        </div>
+      </div>
+
+      <aside class="card side" aria-label="O que vem por aí">
+        <h2>O que vem por aí</h2>
+        <ul class="list">
+          <li class="item">
+            <div class="icon" aria-hidden="true">✓</div>
+            <div>
+              <strong>Perfis completos</strong>
+              <span>Serviços, região atendida, fotos, avaliações e contato rápido.</span>
+            </div>
+          </li>
+          <li class="item">
+            <div class="icon" aria-hidden="true">★</div>
+            <div>
+              <strong>Confiança em primeiro lugar</strong>
+              <span>Selo “verificado” e sinais de qualidade para reduzir risco.</span>
+            </div>
+          </li>
+          <li class="item">
+            <div class="icon" aria-hidden="true">⚡</div>
+            <div>
+              <strong>Orçamento sem fricção</strong>
+              <span>Chamar no WhatsApp e comparar opções de forma simples.</span>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="grid2" aria-label="Como funciona e próximos passos">
+      <div class="subcard">
+        <h3>Como vai funcionar</h3>
+        <p>
+          Você encontra prestadores por categoria, vê recomendações e chama no WhatsApp.
+          Do lado do prestador, o cadastro é simples: dados básicos, área de atuação e região atendida.
+        </p>
+        <div class="kpi" aria-label="Pilares do produto">
+          <div class="pill"><b>1.</b> Indicação</div>
+          <div class="pill"><b>2.</b> Confiança</div>
+          <div class="pill"><b>3.</b> Agilidade</div>
+        </div>
+      </div>
+
+      <div class="subcard">
+        <h3>Por que a lista de espera?</h3>
+        <p>
+          Para lançar com as categorias certas, primeiro em Bauru, com prestadores reais e clientes interessados.
+          Assim o início já nasce com oferta e demanda minimamente equilibradas.
+        </p>
+        <div class="kpi" aria-label="Foco do MVP">
+          <div class="pill"><b>MVP:</b> Bauru-SP</div>
+          <div class="pill"><b>Entrada:</b> WhatsApp</div>
+          <div class="pill"><b>Meta:</b> qualidade</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Indica Aê! — indicaae.com.br</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#" title="Você pode publicar uma página simples depois">Política de Privacidade (em breve)</a>
+        <a id="footerWhats" href=#." target="_blank" rel="noopener">Contato</a>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
